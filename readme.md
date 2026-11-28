@@ -27,6 +27,7 @@ Personally, I like to download youtube music and put in on an USB stick to use i
 * -t, --target: This is the folder where you want to have all your downloads be put into. The standard is a folder named Youtube_Downloader which will appear in your downloads folder
 * -e, --extention: The file's extention, for now only supporting mp3
 * -a --available_formats: This is just used to display all the available formats in which a video can be downloaded. This does not work yet.
+* -r, --js_runtimes: Due to yt-dlp now being required to have a JS runtime to solve issues that youtube presents, an option is added  to pass your JS runtime. Defaults to Node.
 
 ## User libraries
 * argparse: Used for parsing the possible arguments which can be added to the command

@@ -2,10 +2,10 @@ import argparse
 import subprocess
 from pathlib import Path
 
-def download(links, path):
+def download(links, path, runtime):
     for l in links:
         try:
-            command_string = "yt-dlp -f bestaudio --extract-audio --audio-format mp3 --audio-quality 192K -P " + path + " " + l
+            command_string = "yt-dlp -f bestaudio --extract-audio --audio-format mp3 --audio-quality 192K -P " + path + " " + l + " --js-runtimes " + runtime
             command = command_string.split(" ")
             #print(command)
             subprocess.run(command, shell=True)
@@ -23,6 +23,7 @@ def main():
     parser.add_argument('-t', '--target', type=str, default=str(Path.home() / "Downloads" / "Youtube_Downloader"), help='Directory to save the video')
     parser.add_argument('-e', '--extention', type=str, default='mp3', help='File extention. This can be mp3 or mp4.')
     parser.add_argument('-a', '--available_formats', action='store_true', help="Displays which formats of the video are available for download.")
+    parser.add_argument('-r', '--js_runtimes', type=str, default='node', help='yt-dlp now requires a JS runtime to operate. Define yours here. More info can be found at https://github.com/yt-dlp/yt-dlp/wiki/EJS')
 
     # Parse the arguments
     args = parser.parse_args()
@@ -48,7 +49,7 @@ def main():
         file.close()
 
     if args.extention == 'mp3':
-        download(links, args.target)
+        download(links, args.target, args.js_runtimes)
     elif args.extention == 'mp4':
         print("mp4 not supported yet")
 
